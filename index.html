@@ -201,6 +201,59 @@
         </div>
       </section>
 
+      <section id="education">
+        <h2 class="section-title"><span class="pink-title">Education</span></h2>
+        <div class="experience-list">
+          <article class="exp-item education-item">
+            <div class="edu-header">
+              <div class="edu-left">
+                <div class="edu-school">NORTHWEST UNIVERSITY</div>
+                <div class="edu-degree">Master of Science, Information Technology Management</div>
+              </div>
+              <div class="edu-right">
+                <div>Kirkland, WA</div>
+                <div>Expected May 2027</div>
+              </div>
+            </div>
+            <p class="exp-summary">
+              <strong>Relevant Coursework:</strong> Organizational Management, Business Development Analytics, Project Management, Financial Management
+            </p>
+          </article>
+
+          <article class="exp-item education-item">
+            <div class="edu-header">
+              <div class="edu-left">
+                <div class="edu-school">SEATTLE UNIVERSITY</div>
+                <div class="edu-degree">Master of Science, Data Science</div>
+              </div>
+              <div class="edu-right">
+                <div>Seattle, WA</div>
+                <div>Sept 2024 – June 2025</div>
+              </div>
+            </div>
+            <p class="exp-summary">
+              <strong>Relevant Coursework:</strong> Data Management, Statistics, Machine Learning, Data Analytics
+            </p>
+          </article>
+
+          <article class="exp-item education-item">
+            <div class="edu-header">
+              <div class="edu-left">
+                <div class="edu-school">SILVER OAK UNIVERSITY</div>
+                <div class="edu-degree">Bachelor of Technology, Information Technology</div>
+              </div>
+              <div class="edu-right">
+                <div>Gujarat, India</div>
+                <div>June 2020 – June 2024</div>
+              </div>
+            </div>
+            <p class="exp-summary">
+              <strong>Relevant Coursework:</strong> Data Science, Software Engineering, Python Programming, Data Structures
+            </p>
+          </article>
+        </div>
+      </section>
+
 <section id="experience">
   <h2 class="section-title"><span class="pink-title">Experience</span></h2>
 
@@ -323,7 +376,8 @@
   </div>
 </section>
 
-
+<section id="projects">
+  <h2 class="section-title"><span class="pink-title">Projects</span></h2>
 
   <div class="projects-preview-grid">
     <article class="portfolio-project-card">
@@ -391,18 +445,30 @@
           <div class="simple-card">
             <div class="simple-card-title">IT Management: A Leadership Perspective</div>
             <p>
-              A research study examining IT management from a leadership perspective,
-              focusing on strategic alignment, decision-making, and the role of
-              technology in driving organizational success.
-            </p>
+  A research paper examining the role of IT leadership in driving organizational
+  success through strategic planning, governance, and digital transformation.
+  The study analyzes leadership competencies, operational management, and the
+  alignment of technology initiatives with long-term business objectives.
+</p>
             <a href="IT ManagementRP.pdf" target="_blank">View Paper</a>
           </div>
 
-          <div class="simple-card">
-            <div class="simple-card-title">[Future publication]</div>
-            <p>Add another paper, article, or report here later.</p>
-          </div>
-        </div>
+        <div class="simple-card">
+  <div class="simple-card-title">
+    The Voice Analyst’s Playbook: Turning Data into Strategy
+  </div>
+
+  <p>
+    A research paper exploring how business data analytics supports strategic
+    decision-making through voice assistant product analytics. The study
+    examines data preparation, visualization, KPI design, and leadership
+    practices that transform raw data into actionable business insights.
+  </p>
+
+  <a href="The Voice Analyst’s Playbook Turning Data into Strategy.pdf" target="_blank">
+    View Paper
+  </a>
+</div>
       </section>
 
       <section id="certificates">
@@ -484,7 +550,7 @@
             <div class="contact-pill">
               <div class="contact-label">Email</div>
               <div class="contact-value">
-                <a href="mailto:mehekp1708@outlook.com">mehekp1708@outlook.com</a>
+                <a href="mailto:hello@mehekp.com">hello@mehekp.com</a>
               </div>
             </div>
 
@@ -510,36 +576,65 @@
             </div>
           </div>
 
-          <div class="contact-form">
-            <h3>Contact me form</h3>
-            <form>
-              <div class="form-grid form-grid-two">
-                <div>
-                  <label for="name">Name</label>
-                  <input id="name" type="text" placeholder="Your name" />
-                </div>
-                <div>
-                  <label for="email">Email</label>
-                  <input id="email" type="email" placeholder="Your email" />
-                </div>
-              </div>
+        <div class="contact-form">
+  <h3>Contact me</h3>
 
-              <div class="form-grid">
-                <div>
-                  <label for="subject">Subject</label>
-                  <input id="subject" type="text" placeholder="What is this about?" />
-                </div>
-                <div>
-                  <label for="message">Message</label>
-                  <textarea id="message" placeholder="Write your message here..."></textarea>
-                </div>
-              </div>
+  <form action="https://formspree.io/f/mbdnplgo" method="POST">
 
-              <div class="form-submit">
-                <button type="submit" class="btn btn-primary">Send</button>
-              </div>
-            </form>
-          </div>
+    <div class="form-grid form-grid-two">
+      <div>
+        <label for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Your name"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Your email"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div>
+        <label for="subject">Subject</label>
+        <input
+          id="subject"
+          name="subject"
+          type="text"
+          placeholder="What is this about?"
+        />
+      </div>
+
+      <div>
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Write your message here..."
+          required
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="form-submit">
+      <button type="submit" class="btn btn-primary">
+        Send
+      </button>
+    </div>
+
+  </form>
+</div>
         </div>
       </section>
     </main>

@@ -192,7 +192,7 @@ section {
   font-family: "Playfair Display", serif;
   font-size: 1.4rem;
   margin-bottom: 0.9rem;
-  opacity: 0;
+  opacity: 1;
   transform: translateY(15px);
   transition:
     opacity 0.7s ease,
@@ -617,6 +617,42 @@ section {
     text-align: left;
     white-space: normal;
   }
+}
+
+@media (max-width: 780px) {
+  .skills-card {
+    height: auto;
+  }
+
+  .skills-tags.scroll-box {
+    overflow-y: visible;
+    max-height: none;
+    padding-right: 0;
+  }
+
+@media (max-width: 780px) {
+
+  .skills-tags.scroll-box {
+    overflow-y: auto;
+    scrollbar-width: auto; /* Firefox */
+    scrollbar-color: rgba(236,72,153,.6) rgba(249,168,212,.15);
+  }
+
+  .skills-tags.scroll-box::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .skills-tags.scroll-box::-webkit-scrollbar-thumb {
+    background: rgba(236,72,153,.6);
+    border-radius: 10px;
+  }
+
+  .skills-tags.scroll-box::-webkit-scrollbar-track {
+    background: rgba(249,168,212,.15);
+    border-radius: 10px;
+  }
+}
+
 }
 
 /* =========================
@@ -1161,15 +1197,6 @@ section {
   .pm-course-card {
     grid-template-columns: 1fr;
   }
-}
-
-.skills-card::after {
-  content: "Scroll for more ↓";
-  font-size: 0.72rem;
-  color: var(--deep-pink);
-  text-align: center;
-  margin-top: 0.45rem;
-  opacity: 0.75;
 }
 
 @media (min-width: 781px) {
