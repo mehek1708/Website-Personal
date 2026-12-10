@@ -1,0 +1,353 @@
+:root {
+  --pink-light: #fdf2f8;
+  --pink-soft: #ffe4e6;
+  --pink-medium: #f9a8d4;
+  --pink: #ec4899;
+  --pink-dark: #be185d;
+  --text: #5f3f52;
+  --white-glass: rgba(255, 255, 255, 0.78);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: "Merriweather", serif;
+  color: var(--text);
+  background:
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(255, 255, 255, 0.95),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 82% 78%,
+      rgba(249, 168, 212, 0.5),
+      transparent 34%
+    ),
+    linear-gradient(
+      135deg,
+      var(--pink-light) 0%,
+      var(--pink-soft) 48%,
+      #fce7f3 100%
+    );
+  position: relative;
+}
+
+/* Soft animated background glow */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: glowFloat 9s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: -80px;
+  left: -60px;
+  background: #f9a8d4;
+}
+
+body::after {
+  right: -80px;
+  bottom: -100px;
+  background: #fbcfe8;
+  animation-delay: 2s;
+}
+
+@keyframes glowFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(35px, 25px, 0) scale(1.12);
+  }
+}
+
+/* Butterfly layer */
+
+#butterfly-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Main thank-you card */
+
+.thank-card {
+  position: relative;
+  z-index: 10;
+  width: min(560px, 92vw);
+  padding: 3.5rem 2.4rem 3rem;
+  border: 1px solid rgba(249, 168, 212, 0.9);
+  border-radius: 30px;
+  background: var(--white-glass);
+  box-shadow:
+    0 28px 65px rgba(236, 72, 153, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  text-align: center;
+  animation: cardEntrance 1s ease 0.5s forwards;
+opacity: 0;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.thank-card::before {
+  content: "✦";
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #f472b6;
+  font-size: 1.5rem;
+  animation: sparklePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+body {
+    animation: pageFade 0.9s ease;
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(20deg);
+  }
+}
+
+.thank-card h1 {
+  margin-bottom: 1rem;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.2rem, 6vw, 3.3rem);
+  line-height: 1.15;
+  background: linear-gradient(
+    90deg,
+    #db2777,
+    #ec4899,
+    #f9a8d4
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.thank-card p {
+  max-width: 455px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #6b4b5f;
+}
+
+.thank-card p + p {
+  margin-top: 0.6rem;
+}
+
+/* Close button */
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(236, 72, 153, 0.35);
+  border-radius: 50%;
+  background: rgba(253, 242, 248, 0.96);
+  color: #db2777;
+  font-family: Arial, sans-serif;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.16);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg) scale(1.08);
+  background: var(--pink);
+  color: white;
+  box-shadow: 0 12px 24px rgba(236, 72, 153, 0.28);
+}
+
+/* Butterfly structure created by JavaScript */
+/* ==========================================
+   Watercolor Butterflies
+========================================== */
+
+.butterfly {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    pointer-events: none;
+    will-change: transform;
+    transform-origin: center center;
+    transition: opacity 0.3s ease;
+}
+
+.butterfly img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter:
+        drop-shadow(0 6px 10px rgba(190, 24, 93, 0.18));
+}
+
+.butterfly.behind {
+    opacity: 0.45;
+    filter: blur(1.2px);
+}
+
+.butterfly.front {
+    opacity: 1;
+}
+
+
+@keyframes flapLeft {
+  from {
+    transform:
+      perspective(75px)
+      rotateY(12deg)
+      rotateZ(-8deg);
+  }
+
+  to {
+    transform:
+      perspective(75px)
+      rotateY(72deg)
+      rotateZ(5deg);
+  }
+}
+
+@keyframes flapRight {
+  from {
+    transform:
+      perspective(75px)
+      rotateY(-12deg)
+      rotateZ(8deg);
+  }
+
+  to {
+    transform:
+      perspective(75px)
+      rotateY(-72deg)
+      rotateZ(-5deg);
+  }
+}
+
+/* Sparkles created by JavaScript */
+
+.sparkle {
+  position: absolute;
+  color: rgba(236, 72, 153, 0.55);
+  font-size: 0.8rem;
+  animation: sparkleDrift 4s ease-in-out infinite;
+}
+
+@keyframes sparkleDrift {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0) scale(0.8);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: translateY(-16px) scale(1.15);
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+
+  .thank-card {
+    padding: 3.2rem 1.4rem 2.5rem;
+    border-radius: 24px;
+  }
+
+  .thank-card p {
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.55rem;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
