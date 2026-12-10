@@ -1,0 +1,117 @@
+/* Espresso × Blackberry. Both themes use only the approved palette.
+   Gateway Smoke on Warm Ivory: 6.77:1; Caramel on Wood Bark: 5.89:1.
+   Derived dark surface #442C29 deepens Storm Warning so Caramel text
+   exceeds 4.5:1 on soft surfaces. Translucent shades are decorative.
+   Secondary dark text #D6C3B5 is a muted Cashmere derivative; Caramel
+   remains reserved for accents. Legacy aliases preserve existing components. */
+:root {
+  color-scheme: light;
+  --background: #F7F0E6;
+  --surface: #F7F0E6;
+  --surface-soft: #EAD9CA;
+  --text: #332116;
+  --heading: #4D3230;
+  --hero-field: #EAD9CA;
+  --hero-diagonal: #70494A;
+  --ambient-opacity: 0.2;
+  --muted: #5C402F;
+  --accent: #70494A;
+  --accent-soft: rgba(112, 73, 74, 0.12);
+  --border: #C89674;
+  --control-border: #70494A;
+  --link: #70494A;
+  --link-hover: #4D3230;
+  --button-bg: #4D3230;
+  --button-text: #F7F0E6;
+  --focus: #70494A;
+  --shadow-color: rgba(51, 33, 22, 0.12);
+  --shadow-soft: 0 18px 35px var(--shadow-color);
+  --font-body: "Merriweather", serif;
+  --font-display: "Playfair Display", serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-section: 3.5rem;
+  --radius-lg: 18px;
+  --radius-xl: 999px;
+  --bg: var(--background);
+  --bg-alt: var(--surface-soft);
+  --card: var(--surface);
+  --deep-pink: var(--accent);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #160C06;
+  --surface: #332116;
+  --surface-soft: #442C29;
+  --text: #EAD9CA;
+  --heading: #F7F0E6;
+  --hero-field: #332116;
+  --hero-diagonal: #4D3230;
+  --ambient-opacity: 0.08;
+  --muted: #D6C3B5;
+  --accent: #C89674;
+  --accent-soft: rgba(155, 102, 107, 0.15);
+  --border: #70494A;
+  --control-border: #C89674;
+  --link: #C89674;
+  --link-hover: #EAD9CA;
+  --button-bg: #C89674;
+  --button-text: #160C06;
+  --focus: #EAD9CA;
+  --shadow-color: rgba(22, 12, 6, 0.3);
+}
+/* CSS fallback also respects the system when JavaScript is unavailable. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --background: #160C06;
+    --surface: #332116;
+    --surface-soft: #442C29;
+    --text: #EAD9CA;
+  --heading: #F7F0E6;
+  --hero-field: #332116;
+  --hero-diagonal: #4D3230;
+  --ambient-opacity: 0.08;
+    --muted: #D6C3B5;
+    --accent: #C89674;
+    --accent-soft: rgba(155, 102, 107, 0.15);
+    --border: #70494A;
+    --control-border: #C89674;
+    --link: #C89674;
+    --link-hover: #EAD9CA;
+    --button-bg: #C89674;
+    --button-text: #160C06;
+    --focus: #EAD9CA;
+    --shadow-color: rgba(22, 12, 6, 0.3);
+  }
+}
+html { background: var(--background); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+::selection { background: var(--accent); color: var(--background); }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { background: var(--surface-soft); }
+.theme-icon { width: 20px; height: 20px; pointer-events: none; }
+.theme-icon-sun { display: none; }
+[data-theme="dark"] .theme-icon-sun { display: block; }
+[data-theme="dark"] .theme-icon-moon { display: none; }
+.theme-toolbar { display: flex; justify-content: flex-end; padding-block: var(--space-2); }
+.theme-toolbar-fixed { position: fixed; top: var(--space-4); right: var(--space-4); z-index: 20; }

@@ -6,84 +6,350 @@
   <meta http-equiv="Expires" content="0">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="theme.js"></script>
+  <script src="page-load.js?v=1"></script>
+  <script src="hero-intro.js?v=1"></script>
+  <link rel="stylesheet" href="design-system.css">
   <title>Mahek Patel | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=card-glow-1" />
 </head>
-<body>
+<body class="portfolio-home" id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page">
-    <header>
-      <nav class="nav">
-        <div class="logo">MAHEK PATEL</div>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
-          ☰
-        </button>
-
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="logo" href="#top" aria-label="Mahek Patel — home">MAHEK PATEL</a>
         <div class="nav-links" id="navLinks">
           <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
-          <a href="#publications">Publications</a>
-          <a href="#certificates">Certificates</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#publications">Research</a>
+          <a href="#certificates">Certifications</a>
           <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-controls">
+          <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
+          </button>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" hidden>
+            <span class="menu-label">Menu</span><span class="menu-symbol" aria-hidden="true">+</span>
+          </button>
         </div>
       </nav>
     </header>
 
-    <section class="hero" id="about">
-      <div class="hero-inner">
-        <div class="hero-photo-block">
-          <div class="photo-circle">
-            <img src="mehek1.jpg" alt="Mahek Patel" />
+    <main id="main-content" tabindex="-1">
+      <section class="editorial-hero" aria-labelledby="hero-title">
+        <div class="hero-geometry" aria-hidden="true"><span></span></div>
+        <div class="editorial-hero-copy">
+          <p class="eyebrow hero-greeting"><span class="visually-hidden">Hello, 👋🏻 I'm</span><span class="hero-greeting-visual" aria-hidden="true">Hello, 👋🏻 I'm</span><span class="hero-typing-cursor" aria-hidden="true"></span></p>
+          <h1 id="hero-title"><span class="hero-name-first">Mahek</span> <span class="hero-name-last">Patel</span></h1>
+          <p class="hero-tagline">Technology <span aria-hidden="true">·</span> Strategy <span aria-hidden="true">·</span> People</p>
+          <div class="editorial-hero-actions">
+            <a class="hero-button hero-button-primary" href="Mahek_Patel_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="#contact" class="hero-button hero-button-secondary">Contact</a>
           </div>
         </div>
+        <figure class="editorial-portrait">
+          <img src="images/portrait/mahek-cutout.png" srcset="images/portrait/mahek-cutout-mobile.png 672w, images/portrait/mahek-cutout.png 1122w" sizes="(max-width: 700px) calc(100vw - 40px), 54vw" width="1122" height="1402" alt="Mahek Patel wearing a chocolate brown blazer and champagne top" fetchpriority="high" decoding="async">
+        </figure>
+        <a class="hero-footnote" href="#about"><span>A little about me</span><span aria-hidden="true">↓</span></a>
+      </section>
 
-        <div class="hero-about-card">
-          <h1 class="pink-title">About me!</h1>
-          <p>
-  I am a graduate student pursuing an <strong>M.S. in Information Technology Management</strong>
-  with a foundation in <strong>Information Technology</strong> and
-  <strong>Data Science</strong>. Over the years, I have built experience across
-  software development, machine learning, analytics, research, and technical projects.
-</p>
+      <section id="about" class="editorial-about" aria-labelledby="about-title">
+        <div class="about-heading">
+          <p class="eyebrow"><span class="section-index">01</span> THE PERSON BEHIND THE WORK</p>
+          <h2 id="about-title">About<br><em>me.</em></h2>
+        </div>
+        <div class="about-prose">
+          <p>I am a technology and business management professional currently pursuing an M.S. in Information Technology Management, with an academic background in Information Technology and Data Science.</p>
+          <p>What excites me most is the intersection of technology, business strategy, and people. I enjoy identifying problems, understanding stakeholder needs, exploring possibilities, and transforming ideas into meaningful solutions.</p>
+          <p>My journey has taken me through technical product development, project management, system design, business operations, and data analytics. These experiences have shaped the way I approach challenges — with curiosity, creativity, analytical thinking, and a desire to make things better.</p>
+          <p>I believe effective technology leadership goes beyond building solutions. It's about understanding why they matter, who they serve, and how they create lasting value. I find the greatest fulfillment in bringing people, ideas, and technology together to turn possibilities into reality.</p>
+        </div>
+      </section>
 
-<p>
-  While my journey began in highly technical disciplines, I discovered that what
-  excited me most was not simply building solutions, but bringing people together
-  to create them. I am naturally drawn to <strong>planning, coordination, communication,
-  and leadership</strong>, helping teams navigate challenges and achieve shared goals.
-</p>
+<section id="experience">
+  <h2 class="section-title"><span class="section-index" aria-hidden="true">02</span> <span class="pink-title">Experience</span></h2>
 
-<p>
-  As I continue building my career, I am pursuing opportunities in
-  <strong>Project Management, Program Management, and Technology Leadership</strong>,
-  with long-term aspirations of growing into strategic leadership roles.
-</p>
+  <div class="experience-list">
+
+    <article class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Project &amp; Administrative Assistant</div>
+          <div class="exp-meta-left">Northwest University · Kirkland, WA</div>
+        </div>
+        <div class="exp-meta">Aug 2026 – Present</div>
+      </div>
+
+      <p class="exp-summary">
+        Designing technology-driven solutions that support institutional operations, academic accreditation, reporting, and cross-functional collaboration. My work focuses on translating complex institutional requirements into practical, scalable technical solutions while improving operational efficiency.
+      </p>
+
+      <ul class="exp-bullets">
+        <li>Independently designed and developed a centralized accreditation management platform prototype in <strong>six weeks</strong>, tailored to the requirements of <strong>two academic schools</strong>.</li>
+        <li>Collaborated with <strong>five stakeholders</strong> to define technical requirements, prioritize functionality, and translate institutional needs into product features.</li>
+        <li>Developed automated reporting and data visualization capabilities, reducing manual data processing time by <strong>78%</strong>.</li>
+        <li>Coordinated cross-functional initiatives, project communications, and operational workflows across academic departments.</li>
+      </ul>
+    </article>
+
+    <article class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Systems Developer &amp; Coordinator</div>
+          <div class="exp-meta-left">Kiwanis International · Kirkland, WA</div>
+        </div>
+        <div class="exp-meta">Aug 2025 – Aug 2026</div>
+      </div>
+
+      <p class="exp-summary">
+        Led the design and development of interactive fundraising technology for a nonprofit organization, combining technical innovation, product development, stakeholder collaboration, and community engagement.
+      </p>
+
+      <ul class="exp-bullets">
+        <li>Owned the end-to-end development of an interactive fundraising application, contributing to a reported <strong>4% increase in donations</strong>.</li>
+        <li>Collaborated with <strong>three stakeholders</strong> to define product requirements, align technical functionality with organizational objectives, and improve donor engagement.</li>
+        <li>Managed solution design, rapid prototyping, technical implementation, and stakeholder handoff.</li>
+        <li>Independently learned game development technologies to transform conceptual ideas into functional interactive experiences.</li>
+        <li>Explored location-based augmented reality concepts to support community participation and fundraising initiatives.</li>
+      </ul>
+    </article>
+
+    <article class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Marketing Assistant</div>
+          <div class="exp-meta-left">John L. Scott Real Estate · Bellevue, WA</div>
+        </div>
+        <div class="exp-meta">Nov 2025 – Dec 2025</div>
+      </div>
+
+      <p class="exp-summary">
+        Supported marketing and business development initiatives through customer research, CRM management, digital outreach, and data-informed engagement strategies.
+      </p>
+
+      <ul class="exp-bullets">
+        <li>Conducted competitive research to support outreach and market positioning strategies.</li>
+        <li>Managed and segmented client information within CRM platforms to support targeted marketing campaigns.</li>
+        <li>Analyzed customer engagement patterns to identify effective communication channels and improve campaign effectiveness.</li>
+        <li>Developed a dedicated website showcasing the firm's educational real estate publications, with QR-code access for simplified sharing.</li>
+        <li>Collaborated with stakeholders to translate customer insights into actionable marketing recommendations.</li>
+      </ul>
+    </article>
+
+    <article class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Marketing Committee Member</div>
+          <div class="exp-meta-left">Seattle University ISSC · Seattle, WA</div>
+        </div>
+        <div class="exp-meta">Sep 2024 – Jul 2025</div>
+      </div>
+
+      <p class="exp-summary">
+        Collaborated with the marketing committee to develop engagement strategies that strengthened connections across Seattle University's diverse student communities.
+      </p>
+
+      <ul class="exp-bullets">
+        <li>Contributed to the planning of multicultural outreach campaigns and student engagement initiatives.</li>
+        <li>Proposed community-building strategies centered around cultural celebrations and shared experiences.</li>
+        <li>Analyzed engagement data from email and social platforms to assess program effectiveness.</li>
+        <li>Considered budget constraints, university regulations, and operational feasibility when evaluating proposed initiatives.</li>
+        <li>Collaborated with committee members to support meaningful and inclusive campus experiences.</li>
+      </ul>
+    </article>
+
+    <article class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Web Developer</div>
+          <div class="exp-meta-left">Spectrics Solutions · Gujarat, India</div>
+        </div>
+        <div class="exp-meta">Jan 2024 – May 2024</div>
+      </div>
+
+      <p class="exp-summary">
+        Collaborated on the development of digital solutions designed to streamline library operations, improve student access to resources, and reduce administrative inefficiencies.
+      </p>
+
+      <ul class="exp-bullets">
+        <li>Co-developed a website and application within a <strong>four-member team</strong>, supporting <strong>more than 100 students</strong> within one year.</li>
+        <li>Implemented QR-based library management functionality connecting book checkouts with student profiles.</li>
+        <li>Developed automated reminder workflows to reduce manual processing and application switching.</li>
+        <li>Adapted technical requirements and redesigned core functionality in response to significant stakeholder-driven scope changes.</li>
+        <li>Contributed to software testing, usability improvements, technical documentation, and research materials.</li>
+      </ul>
+    </article>
+
+    <article class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Project &amp; Operations Coordinator</div>
+          <div class="exp-meta-left">Ankur Engineering · Gujarat, India</div>
+        </div>
+        <div class="exp-meta">Oct 2021 – Jan 2023</div>
+      </div>
+
+      <p class="exp-summary">
+        Contributed to the establishment and growth of a manufacturing-service business by combining entrepreneurial thinking, business strategy, financial planning, customer discovery, and operational management.
+      </p>
+
+      <ul class="exp-bullets">
+        <li>Identified an underserved market opportunity and proposed a manufacturing-service business model, contributing to <strong>profitability within nine months</strong>.</li>
+        <li>Conducted market research, customer discovery, competitive analysis, and financial planning to support the business launch.</li>
+        <li>Recruited <strong>five team members</strong> and supported business development initiatives that expanded the customer base to <strong>more than 50 clients</strong>.</li>
+        <li>Developed budget recovery strategies and supported operational improvements.</li>
+        <li>Led customer and supplier negotiations while contributing to market expansion and business growth.</li>
+      </ul>
+    </article>
+
+    <article class="exp-item">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Documentation Coordinator</div>
+          <div class="exp-meta-left">D Vivid Consultancy · Gujarat, India</div>
+        </div>
+        <div class="exp-meta">May 2022 – Aug 2022</div>
+      </div>
+
+      <p class="exp-summary">
+        Supported international student visa application processes through documentation management, client coordination, and structured operational workflows.
+      </p>
+
+      <ul class="exp-bullets">
+        <li>Managed end-to-end documentation preparation and review processes for international student visa applications.</li>
+        <li>Coordinated with teams responsible for essays, educational records, financial documentation, and appointment scheduling.</li>
+        <li>Reviewed complex application packages to ensure accuracy, compliance, and submission readiness.</li>
+        <li>Utilized CRM systems to manage client information and communication workflows.</li>
+        <li>Supported client acquisition, consultation, and student application readiness.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title"><span class="section-index" aria-hidden="true">03</span> <span class="pink-title">Projects</span></h2>
+
+  <div class="projects-preview-grid">
+    <a class="project-card-link" href="https://capstone-tracker-sigma.vercel.app/sign-in" target="_blank" rel="noopener noreferrer" aria-label="Open Capstone Tracker (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="images/capstonq-light.png" alt="Capstone Tracker supervisor overview with semester management and a flower achievement illustration" width="2940" height="1674" loading="lazy" decoding="async">
+      </div>
+      <div class="portfolio-project-content">
+        <h3><span class="project-link">Capstone Tracker</span></h3>
+        <h4>Field Experience Management</h4>
+        <p>A full-stack application built for Northwest University's School of Education, giving students a personal workspace to log field experiences and track progress toward 100 hours. Separate administrator tools support semester management, record reviews, and Excel reporting, while flower milestones make progress tangible.</p>
+        <div class="project-chip-row">
+          <span>Next.js</span>
+          <span>React</span>
+          <span>TypeScript</span>
+          <span>Supabase</span>
+          <span>PostgreSQL</span>
         </div>
       </div>
+    </article>
+    </a>
 
-      <div class="hero-actions-row">
-        <a href="#" class="btn btn-primary">Resume</a>
-        <a href="#contact" class="btn btn-outline">Contact</a>
+    <a class="project-card-link" href="https://github.com/mehek1708/accreditation-hub" target="_blank" rel="noopener noreferrer" aria-label="Open Accreditation Hub (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="images/ACBSP.png" alt="Accreditation Hub landing page for Northwest University, bringing standards, evidence, and semester reviews together" width="2940" height="1672" loading="lazy" decoding="async">
       </div>
-    </section>
+      <div class="portfolio-project-content">
+        <h3><span class="project-link">Accreditation Hub</span></h3>
+        <h4>Institutional Accreditation Platform</h4>
+        <p>A centralized prototype for managing university accreditation cycles, standards, criteria, evidence, and semester reviews. Built with Python, SQLite, and a plain JavaScript interface, it brings shared workflows, progress reporting, and role-based access together in one workspace.</p>
+        <div class="project-chip-row">
+          <span>Python</span>
+          <span>SQLite</span>
+          <span>JavaScript</span>
+          <span>Workflow Automation</span>
+          <span>Microsoft Entra</span>
+        </div>
+      </div>
+    </article>
+    </a>
 
-    <main>
-      <section id="skills">
-        <h2 class="section-title"><span class="pink-title">Skills</span></h2>
+    <a class="project-card-link" href="https://veritrixstudio.com/#home" target="_blank" rel="noopener noreferrer" aria-label="Visit Veritrix Studio (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="images/veritrix.png" alt="Veritrix Studio homepage with its thoughtful technology introduction and constellation background" width="2940" height="1668" loading="lazy" decoding="async">
+      </div>
+      <div class="portfolio-project-content">
+        <h3><span class="project-link">Veritrix Studio</span></h3>
+        <h4>Technology Studio Website</h4>
+        <p>A website introducing VERITRIX TEK-STUDIO, its approach to thoughtful technology, and its digital services. The experience brings studio information, service offerings, and a guided enquiry flow together in one place, with enquiries prepared for review in the visitor's email app.</p>
+        <div class="project-chip-row">
+          <span>Web Design</span>
+          <span>Studio Website</span>
+          <span>Service Discovery</span>
+          <span>Enquiry Flow</span>
+        </div>
+      </div>
+    </article>
+    </a>
+
+    <a class="project-card-link" href="https://github.com/mehek1708/Card-Carnival" target="_blank" rel="noopener noreferrer" aria-label="Open Card Carnival (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="card-carnival.jpg" alt="Card Carnival game screenshot">
+      </div>
+
+      <div class="portfolio-project-content">
+        <h3>
+  <span class="project-link">
+    Card Carnival
+  </span>
+</h3>
+
+
+        <h4>Multi-theme Card Game</h4>
+
+        <p>
+          An interactive multi-theme card game designed to combine strategy,
+          creativity, and immersive gameplay into a seamless cross-platform
+          experience. Developed using Flutter and Dart, the project features
+          custom gameplay logic, dynamic themed interfaces, solo and multiplayer
+          modes, and responsive UI design tailored for web and mobile platforms.
+        </p>
+
+        <div class="project-chip-row">
+          <span>Flutter</span>
+          <span>Dart</span>
+          <span>Game Development</span>
+          <span>UI Design</span>
+          <span>Cross-Platform</span>
+        </div>
+      </div>
+    </article>
+    </a>
+  </div>
+
+  <div class="view-more-projects">
+    <a href="projects.html">View More Projects <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section id="skills">
+        <h2 class="section-title"><span class="section-index" aria-hidden="true">04</span> <span class="pink-title">Skills</span></h2>
         <div class="skills-grid">
-          
+
           <div class="skills-card">
             <h3>Professional skills</h3>
             <div class="skills-tags scroll-box categorized">
-              
+
               <div class="skill-category">
                 <h4>Strategic Communication</h4>
                 <div class="category-tags">
@@ -131,7 +397,7 @@
           <div class="skills-card">
             <h3>Technical skills</h3>
             <div class="skills-tags scroll-box categorized">
-              
+
               <div class="skill-category">
                 <h4>Languages</h4>
                 <div class="category-tags">
@@ -201,8 +467,8 @@
         </div>
       </section>
 
-      <section id="education">
-        <h2 class="section-title"><span class="pink-title">Education</span></h2>
+<section id="education">
+        <h2 class="section-title"><span class="section-index" aria-hidden="true">05</span> <span class="pink-title">Education</span></h2>
         <div class="experience-list">
           <article class="exp-item education-item">
             <div class="edu-header">
@@ -254,193 +520,8 @@
         </div>
       </section>
 
-<section id="experience">
-  <h2 class="section-title"><span class="pink-title">Experience</span></h2>
-
-  <div class="experience-list">
-
-    <article class="exp-item">
-      <div class="exp-top">
-        <div>
-          <div class="exp-role">Systems Developer & Coordinator</div>
-          <div class="exp-meta-left">Kiwanis International · Kirkland, WA</div>
-        </div>
-        <div class="exp-meta">Aug 2025 – Present</div>
-      </div>
-
-      <p class="exp-summary">
-        Led the design and development of fundraising game concepts for a nonprofit organization supporting pediatric cancer research, treatment initiatives, and community assistance programs. Independently managed the project from concept through development while learning new technologies and balancing technical implementation with organizational goals.
-      </p>
-
-      <ul class="exp-bullets">
-        <li>Designed and developed a fully functional multi-theme card game intended to support fundraising efforts through future monetization and donation-based access models.</li>
-        <li>Self-taught game development tools and workflows to transform project concepts into working prototypes.</li>
-        <li>Collaborated with organizational stakeholders to align gameplay concepts with fundraising objectives and community engagement goals.</li>
-        <li>Delivered a completed card game prototype with a framework prepared for future payment integration.</li>
-        <li>Initiated development of a location-based augmented reality experience designed to increase community participation within Kirkland.</li>
-        <li>Currently continuing research and development of AR mechanics, Unity workflows, and 3D asset integration.</li>
-      </ul>
-    </article>
-
-    <article class="exp-item">
-      <div class="exp-top">
-        <div>
-          <div class="exp-role">Marketing Assistant</div>
-          <div class="exp-meta-left">John L. Scott Real Estate · Bellevue, WA</div>
-        </div>
-        <div class="exp-meta">Nov 2025 – Dec 2025</div>
-      </div>
-
-      <p class="exp-summary">
-        Supported marketing and client engagement initiatives through customer research, CRM management, and digital marketing strategies. Worked closely with leadership to organize client data, improve outreach effectiveness, and create tools that enhanced customer engagement and business visibility.
-      </p>
-
-      <ul class="exp-bullets">
-        <li>Managed and segmented client information within CRM platforms to support targeted marketing campaigns.</li>
-        <li>Created and distributed personalized communications through text and digital outreach channels.</li>
-        <li>Conducted market and customer research to identify trends in client inquiries and communication preferences.</li>
-        <li>Assisted in promoting educational real estate resources focused on buying, selling, and property transactions.</li>
-        <li>Developed a dedicated website to showcase the firm's educational publications and generated QR-code access for simplified sharing.</li>
-        <li>Analyzed customer engagement patterns to determine the most effective communication channels.</li>
-      </ul>
-    </article>
-
-    <article class="exp-item">
-      <div class="exp-top">
-        <div>
-          <div class="exp-role">Marketing Committee Member</div>
-          <div class="exp-meta-left">Seattle University ISSC · Seattle, WA</div>
-        </div>
-        <div class="exp-meta">Sept 2024 – Jul 2025</div>
-      </div>
-
-      <p class="exp-summary">
-        Collaborated with the International Student Support Council marketing team to develop engagement strategies aimed at strengthening connections across Seattle University's diverse student communities.
-      </p>
-
-      <ul class="exp-bullets">
-        <li>Participated in brainstorming sessions to develop outreach and engagement initiatives for multicultural student communities.</li>
-        <li>Proposed community-building strategies centered around cultural celebrations and shared events.</li>
-        <li>Contributed ideas for marketing campaigns tailored to the interests of various student groups.</li>
-        <li>Considered budget limitations, university regulations, and event feasibility when evaluating initiatives.</li>
-        <li>Worked alongside committee members to create more meaningful campus experiences.</li>
-      </ul>
-    </article>
-
-    <article class="exp-item">
-      <div class="exp-top">
-        <div>
-          <div class="exp-role">Web Developer Intern</div>
-          <div class="exp-meta-left">Spectrics Solutions · Gujarat, India</div>
-        </div>
-        <div class="exp-meta">Jan 2024 – May 2024</div>
-      </div>
-
-      <p class="exp-summary">
-        Collaborated on the design and development of a library management web application intended to streamline book borrowing processes and improve student access to library resources.
-      </p>
-
-      <ul class="exp-bullets">
-        <li>Co-developed a web-based system that linked library book checkouts to student profiles through QR-code functionality.</li>
-        <li>Designed automated reminder workflows to help students avoid late-return penalties.</li>
-        <li>Coordinated project activities within a team environment to ensure successful completion of deliverables.</li>
-        <li>Assisted with software testing, quality review, and usability feedback collection.</li>
-        <li>Created technical presentations, project documentation, and research materials.</li>
-        <li>Contributed to a comprehensive research thesis documenting project objectives and implementation methodology.</li>
-      </ul>
-    </article>
-
-    <article class="exp-item">
-      <div class="exp-top">
-        <div>
-          <div class="exp-role">Documentation Coordinator</div>
-          <div class="exp-meta-left">D Vivid Consultancy · Gujarat, India</div>
-        </div>
-        <div class="exp-meta">May 2022 – Aug 2022</div>
-      </div>
-
-      <p class="exp-summary">
-        Supported international student visa application processes by coordinating documentation workflows, managing application requirements, and ensuring submission readiness across multiple countries.
-      </p>
-
-      <ul class="exp-bullets">
-        <li>Managed end-to-end documentation preparation and review processes for student visa applications.</li>
-        <li>Coordinated with team members responsible for essays, educational records, financial documentation, and appointment scheduling.</li>
-        <li>Reviewed and organized complex applicant documentation packages to ensure compliance and accuracy.</li>
-        <li>Utilized CRM systems to track client information and support communication workflows.</li>
-        <li>Contributed to client acquisition efforts through direct communication and consultation support.</li>
-        <li>Assisted students with IELTS preparation strategies and application readiness.</li>
-      </ul>
-    </article>
-
-  </div>
-</section>
-
-<section id="projects">
-  <h2 class="section-title"><span class="pink-title">Projects</span></h2>
-
-  <div class="projects-preview-grid">
-    <article class="portfolio-project-card">
-      <div class="portfolio-project-image">
-        <img src="card-carnival.jpg" alt="Card Carnival game screenshot">
-      </div>
-
-      <div class="portfolio-project-content">
-        <h3>
-  <a
-    href="https://github.com/mehek1708/Card-Carnival"
-    target="_blank"
-    rel="noopener"
-    class="project-link"
-  >
-    Card Carnival
-  </a>
-</h3>
-
-
-        <h4>Multi-theme Card Game</h4>
-
-        <p>
-          An interactive multi-theme card game designed to combine strategy,
-          creativity, and immersive gameplay into a seamless cross-platform
-          experience. Developed using Flutter and Dart, the project features
-          custom gameplay logic, dynamic themed interfaces, solo and multiplayer
-          modes, and responsive UI design tailored for web and mobile platforms.
-        </p>
-
-        <div class="project-chip-row">
-          <span>Flutter</span>
-          <span>Dart</span>
-          <span>Game Development</span>
-          <span>UI Design</span>
-          <span>Cross-Platform</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="portfolio-project-card coming-soon-card">
-      <div class="portfolio-project-content">
-        <h3>Coming Soon</h3>
-        <h4>Featured Project</h4>
-
-        <p>
-          Another featured project will be added here soon.
-        </p>
-
-        <div class="project-chip-row">
-          <span>In Progress</span>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="view-more-projects">
-    <a href="projects.html">View More Projects →</a>
-  </div>
-</section>
-
-      <section id="publications">
-        <h2 class="section-title"><span class="pink-title">Publications</span></h2>
+<section id="publications">
+        <h2 class="section-title"><span class="section-index" aria-hidden="true">06</span> <span class="pink-title">Research</span></h2>
         <div class="simple-grid">
           <div class="simple-card">
             <div class="simple-card-title">IT Management: A Leadership Perspective</div>
@@ -471,8 +552,8 @@
 </div>
       </section>
 
-      <section id="certificates">
-        <h2 class="section-title"><span class="pink-title">Certifications</span></h2>
+<section id="certificates">
+        <h2 class="section-title"><span class="section-index" aria-hidden="true">07</span> <span class="pink-title">Certifications</span></h2>
         <div class="certificates-grid">
           <div class="certificate-feature-card">
             <div class="certificate-info">
@@ -543,8 +624,8 @@
         </div>
       </section>
 
-      <section id="contact">
-        <h2 class="section-title"><span class="pink-title">Contact me</span></h2>
+<section id="contact">
+        <h2 class="section-title"><span class="section-index" aria-hidden="true">08</span> <span class="pink-title">Contact me</span></h2>
         <div class="contact-layout">
           <div class="contact-links">
             <div class="contact-pill">
@@ -564,8 +645,10 @@
             <div class="contact-pill">
               <div class="contact-label">LinkedIn</div>
               <div class="contact-value">
-                <a href="https://www.linkedin.com/in/mahek-patel051224/" target="_blank" rel="noopener">
-                  linkedin.com/in/mahek-patel051224/
+                <a href="https://www.linkedin.com/in/mehek-p" target="_blank" rel="noopener">
+                  linkedin.com/in/mehek-p
+
+
                 </a>
               </div>
             </div>
@@ -640,10 +723,10 @@
     </main>
 
     <footer>
-      © <span id="year"></span> • Mahek Patel • 
+      © <span id="year"></span> • Mahek Patel •
     </footer>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=visible-reveals-4"></script>
 </body>
 </html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="theme.js"></script>
+  <title>Projects | Mahek Patel</title>
+  <meta name="description" content="Explore Mahek Patel's projects in web development, institutional tools, interactive games, and machine learning.">
+  <link rel="stylesheet" href="design-system.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=card-glow-1">
+</head>
+<body class="portfolio-home projects-page" id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="logo" href="index.html#top" aria-label="Mahek Patel — home">MAHEK PATEL</a>
+        <div class="nav-links" id="navLinks">
+          <a href="index.html#about">About</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="#all-projects" aria-current="page">Projects</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#education">Education</a>
+          <a href="index.html#publications">Research</a>
+          <a href="index.html#certificates">Certifications</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="nav-controls">
+          <button class="theme-toggle" type="button" aria-label="Switch color theme" hidden>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
+          </button>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks" hidden>
+            <span class="menu-label">Menu</span><span class="menu-symbol" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="projects-intro">
+        <a class="projects-back-link" href="index.html#projects">← Back to portfolio</a>
+        <h1>Projects</h1>
+        <p>A collection of work across technology, design, and research.</p>
+      </div>
+      <section id="all-projects" aria-labelledby="all-projects-title">
+        <h2 class="visually-hidden" id="all-projects-title">All projects</h2>
+        <div class="projects-preview-grid">
+    <a class="project-card-link" href="https://capstone-tracker-sigma.vercel.app/sign-in" target="_blank" rel="noopener noreferrer" aria-label="Open Capstone Tracker (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="images/capstonq-light.png" alt="Capstone Tracker supervisor overview with semester management and a flower achievement illustration" width="2940" height="1674" loading="lazy" decoding="async">
+      </div>
+      <div class="portfolio-project-content">
+        <h3><span class="project-link">Capstone Tracker</span></h3>
+        <h4>Field Experience Management</h4>
+        <p>A full-stack application built for Northwest University's School of Education, giving students a personal workspace to log field experiences and track progress toward 100 hours. Separate administrator tools support semester management, record reviews, and Excel reporting, while flower milestones make progress tangible.</p>
+        <div class="project-chip-row">
+          <span>Next.js</span>
+          <span>React</span>
+          <span>TypeScript</span>
+          <span>Supabase</span>
+          <span>PostgreSQL</span>
+        </div>
+      </div>
+    </article>
+    </a>
+
+    <a class="project-card-link" href="https://github.com/mehek1708/accreditation-hub" target="_blank" rel="noopener noreferrer" aria-label="Open Accreditation Hub (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="images/ACBSP.png" alt="Accreditation Hub landing page for Northwest University, bringing standards, evidence, and semester reviews together" width="2940" height="1672" loading="lazy" decoding="async">
+      </div>
+      <div class="portfolio-project-content">
+        <h3><span class="project-link">Accreditation Hub</span></h3>
+        <h4>Institutional Accreditation Platform</h4>
+        <p>A centralized prototype for managing university accreditation cycles, standards, criteria, evidence, and semester reviews. Built with Python, SQLite, and a plain JavaScript interface, it brings shared workflows, progress reporting, and role-based access together in one workspace.</p>
+        <div class="project-chip-row">
+          <span>Python</span>
+          <span>SQLite</span>
+          <span>JavaScript</span>
+          <span>Workflow Automation</span>
+          <span>Microsoft Entra</span>
+        </div>
+      </div>
+    </article>
+    </a>
+
+    <a class="project-card-link" href="https://veritrixstudio.com/#home" target="_blank" rel="noopener noreferrer" aria-label="Visit Veritrix Studio (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="images/veritrix.png" alt="Veritrix Studio homepage with its thoughtful technology introduction and constellation background" width="2940" height="1668" loading="lazy" decoding="async">
+      </div>
+      <div class="portfolio-project-content">
+        <h3><span class="project-link">Veritrix Studio</span></h3>
+        <h4>Technology Studio Website</h4>
+        <p>A website introducing VERITRIX TEK-STUDIO, its approach to thoughtful technology, and its digital services. The experience brings studio information, service offerings, and a guided enquiry flow together in one place, with enquiries prepared for review in the visitor's email app.</p>
+        <div class="project-chip-row">
+          <span>Web Design</span>
+          <span>Studio Website</span>
+          <span>Service Discovery</span>
+          <span>Enquiry Flow</span>
+        </div>
+      </div>
+    </article>
+    </a>
+
+    <a class="project-card-link" href="https://github.com/mehek1708/Card-Carnival" target="_blank" rel="noopener noreferrer" aria-label="Open Card Carnival (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="card-carnival.jpg" alt="Card Carnival game screenshot">
+      </div>
+
+      <div class="portfolio-project-content">
+        <h3>
+  <span class="project-link">
+    Card Carnival
+  </span>
+</h3>
+
+
+        <h4>Multi-theme Card Game</h4>
+
+        <p>
+          An interactive multi-theme card game designed to combine strategy,
+          creativity, and immersive gameplay into a seamless cross-platform
+          experience. Developed using Flutter and Dart, the project features
+          custom gameplay logic, dynamic themed interfaces, solo and multiplayer
+          modes, and responsive UI design tailored for web and mobile platforms.
+        </p>
+
+        <div class="project-chip-row">
+          <span>Flutter</span>
+          <span>Dart</span>
+          <span>Game Development</span>
+          <span>UI Design</span>
+          <span>Cross-Platform</span>
+        </div>
+      </div>
+    </article>
+    </a>
+
+    <a class="project-card-link" href="https://github.com/mehek1708/Predicting-Diabetes--SVMs-" target="_blank" rel="noopener noreferrer" aria-label="Open Predicting Diabetes (opens in a new tab)">
+    <article class="portfolio-project-card">
+      <div class="portfolio-project-image">
+        <img src="images/Diab.png" alt="Research poster comparing linear, RBF, and polynomial support vector machines for predicting diabetes" width="2000" height="1500" loading="lazy" decoding="async">
+      </div>
+      <div class="portfolio-project-content">
+        <h3><span class="project-link">Predicting Diabetes</span></h3>
+        <h4>Support Vector Machine Research</h4>
+        <p>A machine learning study comparing linear, RBF, and polynomial support vector machines using demographic, health, and lifestyle data from the 2022 National Health Interview Survey. The project combines data cleaning, model training, and evaluation to explore the trade-offs between simpler and more complex classification models.</p>
+        <div class="project-chip-row">
+          <span>Python</span>
+          <span>SVM</span>
+          <span>Machine Learning</span>
+          <span>Data Analysis</span>
+          <span>Jupyter Notebook</span>
+        </div>
+      </div>
+    </article>
+    </a>
+        </div>
+        <div class="view-more-projects">
+          <a href="https://github.com/mehek1708?tab=repositories&amp;sort=created" target="_blank" rel="noopener noreferrer">Explore more on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> • Mahek Patel •</footer>
+  </div>
+  <script src="script.js?v=visible-reveals-4"></script>
+</body>
+</html>
