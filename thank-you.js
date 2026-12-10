@@ -1,25 +1,19 @@
+
 const butterflyContainer = document.getElementById("butterfly-container");
 
-const butterflySets = [
-  {
-    open: "images/butterflies/ruby-open.png",
-    mid: "images/butterflies/ruby-mid.png",
-    closed: "images/butterflies/ruby-closed.png",
-  },
-  {
-    open: "images/butterflies/dusty-open.png",
-    mid: "images/butterflies/dusty-mid.png",
-    closed: "images/butterflies/dusty-closed.png",
-  },
-  {
-    open: "images/butterflies/pink-open.png",
-    mid: "images/butterflies/pink-mid.png",
-    closed: "images/butterflies/pink-closed.png",
-  },
-];
+const assetPath = "images/butterflies/new-butterflies/";
 
-const butterflyCount = 12;
+const butterflySets = ["beige", "brown", "rose"].map(color => ({
+  open: `${assetPath}${color}_open.png`,
+  mid: `${assetPath}${color}_angled.png`,
+  closed: `${assetPath}${color}_side.png`
+}));
+
 const butterflies = [];
+const butterflyCount = window.innerWidth < 600 ? 7 : 12;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const frameSequence = ["open", "mid", "closed", "mid"];
 
 function randomBetween(min, max) {
   return Math.random() * (max - min) + min;
@@ -29,9 +23,45 @@ function randomItem(array) {
   return array[Math.floor(Math.random() * array.length)];
 }
 
+function resetButterfly(b, initial = false) {
+  b.direction = Math.random() > 0.35 ? 1 : -1;
+
+  b.x = initial
+    ? randomBetween(-100, window.innerWidth)
+    : b.direction === 1
+      ? -180
+      : window.innerWidth + 180;
+
+  b.baseY = randomBetween(15, Math.max(20, window.innerHeight - 110));
+  b.speed = randomBetween(24, 55);
+  b.scale = randomBetween(0.65, 1.15);
+
+  b.waveHeight = randomBetween(15, 40);
+  b.waveSpeed = randomBetween(0.8, 1.6);
+  b.phase = randomBetween(0, Math.PI * 2);
+
+  b.rotation = randomBetween(-12, 12);
+  b.set = randomItem(butterflySets);
+
+  b.frameIndex = 0;
+  b.flapSpeed = randomBetween(100, 150);
+  b.lastFrameTime = performance.now();
+
+  b.isGliding = false;
+  b.nextModeChange = performance.now() + randomBetween(900, 2400);
+
+  b.behind = Math.random() > 0.5;
+
+  b.element.classList.toggle("behind", b.behind);
+  b.element.classList.toggle("front", !b.behind);
+
+  b.image.src = b.set.open;
+}
+
 function createButterfly() {
   const element = document.createElement("div");
   element.className = "butterfly";
+  element.setAttribute("aria-hidden", "true");
 
   const image = document.createElement("img");
   image.alt = "";
@@ -40,159 +70,125 @@ function createButterfly() {
   element.appendChild(image);
   butterflyContainer.appendChild(element);
 
-  const set = randomItem(butterflySets);
-  const direction = Math.random() > 0.2 ? 1 : -1;
+  const butterfly = { element, image };
 
-  const butterfly = {
-    element,
-    image,
-    set,
-
-    x:
-      direction === 1
-        ? randomBetween(-200, window.innerWidth)
-        : randomBetween(0, window.innerWidth + 200),
-
-    baseY: randomBetween(30, window.innerHeight - 100),
-
-    direction,
-    speed: randomBetween(0.18, 0.45),
-    scale: randomBetween(0.65, 1.25),
-
-    waveHeight: randomBetween(10, 28),
-    waveSpeed: randomBetween(0.0012, 0.0023),
-    phase: randomBetween(0, Math.PI * 2),
-
-    driftHeight: randomBetween(6, 16),
-    driftSpeed: randomBetween(0.0005, 0.001),
-
-    rotation: randomBetween(-8, 8),
-
-    frameIndex: 0,
-    frameSequence: ["open", "mid", "closed", "mid", "open"],
-    lastFrameTime: 0,
-    flapSpeed: randomBetween(130, 165),
-
-    isGliding: false,
-    glideTimer: randomBetween(700, 1800),
-    lastModeChange: performance.now(),
-
-    behind: Math.random() > 0.55,
-  };
-
-  element.classList.add(butterfly.behind ? "behind" : "front");
-  image.src = butterfly.set.open;
-
+  resetButterfly(butterfly, true);
   butterflies.push(butterfly);
 }
 
-function resetButterfly(butterfly) {
-  butterfly.direction = Math.random() > 0.2 ? 1 : -1;
+function updateFlightMode(b, time) {
+  if (time < b.nextModeChange) return;
 
-  butterfly.x =
-    butterfly.direction === 1
-      ? randomBetween(-220, -80)
-      : randomBetween(window.innerWidth + 80, window.innerWidth + 220);
+  b.isGliding = !b.isGliding;
 
-  butterfly.baseY = randomBetween(30, window.innerHeight - 100);
-  butterfly.speed = randomBetween(0.35, 0.85);
-  butterfly.scale = randomBetween(0.65, 1.25);
-  butterfly.waveHeight = randomBetween(10, 28);
-  butterfly.waveSpeed = randomBetween(0.0012, 0.0023);
-  butterfly.phase = randomBetween(0, Math.PI * 2);
-  butterfly.driftHeight = randomBetween(6, 16);
-  butterfly.driftSpeed = randomBetween(0.0005, 0.001);
-  butterfly.rotation = randomBetween(-8, 8);
+  b.nextModeChange = time + (
+    b.isGliding
+      ? randomBetween(600, 1600)
+      : randomBetween(1200, 3000)
+  );
 
-  butterfly.set = randomItem(butterflySets);
-  butterfly.frameIndex = 0;
-  butterfly.image.src = butterfly.set.open;
-
-  butterfly.behind = Math.random() > 0.55;
-  butterfly.element.classList.toggle("behind", butterfly.behind);
-  butterfly.element.classList.toggle("front", !butterfly.behind);
-
-  butterfly.isGliding = Math.random() > 0.45;
-  butterfly.glideTimer = randomBetween(700, 1800);
-  butterfly.lastModeChange = performance.now();
-}
-
-function updateWingFrame(butterfly, time) {
-  if (time - butterfly.lastFrameTime < butterfly.flapSpeed) {
-    return;
+  if (b.isGliding) {
+    b.image.src = b.set.open;
+  } else {
+    b.frameIndex = 0;
+    b.lastFrameTime = time;
   }
-
-  butterfly.frameIndex =
-    (butterfly.frameIndex + 1) % butterfly.frameSequence.length;
-
-  const frameName = butterfly.frameSequence[butterfly.frameIndex];
-  butterfly.image.src = butterfly.set[frameName];
-  butterfly.lastFrameTime = time;
 }
 
-function updateFlightMode(butterfly, time) {
-  butterfly.isGliding = false;
+function updateWingFrame(b, time) {
+  if (b.isGliding) return;
+
+  if (time - b.lastFrameTime >= b.flapSpeed) {
+    b.frameIndex = (b.frameIndex + 1) % frameSequence.length;
+    b.image.src = b.set[frameSequence[b.frameIndex]];
+    b.lastFrameTime = time;
+  }
 }
+
+let lastTime = null;
 
 function animateButterflies(time) {
-  butterflies.forEach((butterfly) => {
-    updateFlightMode(butterfly, time);
-    updateWingFrame(butterfly, time);
+  const delta = lastTime === null
+    ? 0
+    : Math.min((time - lastTime) / 1000, 0.05);
 
-    butterfly.x += butterfly.speed * butterfly.direction;
+  lastTime = time;
 
-    const mainCurve =
-      Math.sin(time * butterfly.waveSpeed + butterfly.phase) *
-      butterfly.waveHeight;
+  butterflies.forEach(b => {
+    updateFlightMode(b, time);
+    updateWingFrame(b, time);
 
-    const softDrift =
-      Math.cos(time * butterfly.driftSpeed + butterfly.phase) *
-      butterfly.driftHeight;
+    const speed = b.isGliding ? b.speed * 0.8 : b.speed;
 
-    const currentY = butterfly.baseY + mainCurve + softDrift;
+    b.x += speed * delta * b.direction;
+
+    const t = time / 1000;
+
+    const wave =
+      Math.sin(t * b.waveSpeed + b.phase) * b.waveHeight;
+
+    const drift =
+      Math.cos(t * 0.45 + b.phase) * 12;
+
+    const y = b.baseY + wave + drift;
 
     const bank =
-      Math.cos(time * butterfly.waveSpeed + butterfly.phase) * 10;
+      Math.cos(t * b.waveSpeed + b.phase) * 8;
 
-    const facing = butterfly.direction === 1 ? 1 : -1;
-
-    butterfly.element.style.transform = `
-      translate3d(${butterfly.x}px, ${currentY}px, 0)
-      rotate(${butterfly.rotation + bank}deg)
-      scaleX(${facing})
-      scale(${butterfly.scale})
+    b.element.style.transform = `
+      translate3d(${b.x}px, ${y}px, 0)
+      rotate(${b.rotation + bank}deg)
+      scaleX(${b.direction})
+      scale(${b.scale})
     `;
 
     if (
-      butterfly.direction === 1 &&
-      butterfly.x > window.innerWidth + 220
+      (b.direction === 1 && b.x > window.innerWidth + 180) ||
+      (b.direction === -1 && b.x < -180)
     ) {
-      resetButterfly(butterfly);
-    }
-
-    if (
-      butterfly.direction === -1 &&
-      butterfly.x < -220
-    ) {
-      resetButterfly(butterfly);
+      resetButterfly(b);
     }
   });
 
-  requestAnimationFrame(animateButterflies);
+  if (!reducedMotion.matches) {
+    requestAnimationFrame(animateButterflies);
+  }
 }
 
-if (butterflyContainer) {
-  for (let i = 0; i < butterflyCount; i += 1) {
+async function initializeButterflies() {
+  if (!butterflyContainer || reducedMotion.matches) return;
+
+  // Preload every wing position to prevent flickering.
+  const paths = butterflySets.flatMap(set => Object.values(set));
+
+  try {
+    await Promise.all(paths.map(src => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = resolve;
+      img.onerror = () => reject(new Error(`Missing image: ${src}`));
+      img.src = src;
+    })));
+  } catch (error) {
+    console.error(error);
+    return;
+  }
+
+  if (reducedMotion.matches) return;
+
+  for (let i = 0; i < butterflyCount; i++) {
     createButterfly();
   }
 
   requestAnimationFrame(animateButterflies);
 }
 
+initializeButterflies();
+
 window.addEventListener("resize", () => {
-  butterflies.forEach((butterfly) => {
-    if (butterfly.baseY > window.innerHeight - 80) {
-      butterfly.baseY = randomBetween(30, window.innerHeight - 100);
-    }
+  butterflies.forEach(b => {
+    b.baseY = Math.min(
+      b.baseY,
+      Math.max(15, window.innerHeight - 110)
+    );
   });
 });

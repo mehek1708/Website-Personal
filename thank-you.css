@@ -1,12 +1,4 @@
-:root {
-  --pink-light: #fdf2f8;
-  --pink-soft: #ffe4e6;
-  --pink-medium: #f9a8d4;
-  --pink: #ec4899;
-  --pink-dark: #be185d;
-  --text: #5f3f52;
-  --white-glass: rgba(255, 255, 255, 0.78);
-}
+
 
 * {
   box-sizing: border-box;
@@ -27,25 +19,9 @@ body {
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  font-family: "Merriweather", serif;
+  font-family: var(--font-body);
   color: var(--text);
-  background:
-    radial-gradient(
-      circle at 18% 20%,
-      rgba(255, 255, 255, 0.95),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 82% 78%,
-      rgba(249, 168, 212, 0.5),
-      transparent 34%
-    ),
-    linear-gradient(
-      135deg,
-      var(--pink-light) 0%,
-      var(--pink-soft) 48%,
-      #fce7f3 100%
-    );
+  background: var(--background);
   position: relative;
 }
 
@@ -59,7 +35,7 @@ body::after {
   height: 320px;
   border-radius: 50%;
   filter: blur(70px);
-  opacity: 0.35;
+  opacity: var(--ambient-opacity);
   pointer-events: none;
   animation: glowFloat 9s ease-in-out infinite alternate;
 }
@@ -67,13 +43,13 @@ body::after {
 body::before {
   top: -80px;
   left: -60px;
-  background: #f9a8d4;
+  background: var(--border);
 }
 
 body::after {
   right: -80px;
   bottom: -100px;
-  background: #fbcfe8;
+  background: var(--surface-soft);
   animation-delay: 2s;
 }
 
@@ -104,12 +80,12 @@ body::after {
   z-index: 10;
   width: min(560px, 92vw);
   padding: 3.5rem 2.4rem 3rem;
-  border: 1px solid rgba(249, 168, 212, 0.9);
+  border: 1px solid var(--accent-soft);
   border-radius: 30px;
-  background: var(--white-glass);
+  background: var(--surface);
   box-shadow:
-    0 28px 65px rgba(236, 72, 153, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 28px 65px var(--shadow-color),
+    inset 0 1px 0 var(--surface);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   text-align: center;
@@ -133,7 +109,7 @@ opacity: 0;
   content: "✦";
   display: block;
   margin-bottom: 0.5rem;
-  color: #f472b6;
+  color: var(--accent);
   font-size: 1.5rem;
   animation: sparklePulse 1.8s ease-in-out infinite;
 }
@@ -167,18 +143,10 @@ body {
 
 .thank-card h1 {
   margin-bottom: 1rem;
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 6vw, 3.3rem);
   line-height: 1.15;
-  background: linear-gradient(
-    90deg,
-    #db2777,
-    #ec4899,
-    #f9a8d4
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .thank-card p {
@@ -186,7 +154,7 @@ body {
   margin: 0 auto;
   font-size: 1rem;
   line-height: 1.9;
-  color: #6b4b5f;
+  color: var(--muted);
 }
 
 .thank-card p + p {
@@ -204,15 +172,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(236, 72, 153, 0.35);
+  border: 1px solid var(--accent-soft);
   border-radius: 50%;
-  background: rgba(253, 242, 248, 0.96);
-  color: #db2777;
+  background: var(--background);
+  color: var(--link-hover);
   font-family: Arial, sans-serif;
   font-size: 1.75rem;
   line-height: 1;
   text-decoration: none;
-  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.16);
+  box-shadow: 0 8px 18px var(--shadow-color);
   transition:
     transform 0.25s ease,
     background 0.25s ease,
@@ -222,9 +190,9 @@ body {
 
 .close-btn:hover {
   transform: rotate(90deg) scale(1.08);
-  background: var(--pink);
-  color: white;
-  box-shadow: 0 12px 24px rgba(236, 72, 153, 0.28);
+  background: var(--button-bg);
+  color: var(--button-text);
+  box-shadow: 0 12px 24px var(--shadow-color);
 }
 
 /* Butterfly structure created by JavaScript */
@@ -249,7 +217,7 @@ body {
     user-select: none;
     -webkit-user-drag: none;
     filter:
-        drop-shadow(0 6px 10px rgba(190, 24, 93, 0.18));
+        drop-shadow(0 6px 10px var(--shadow-color));
 }
 
 .butterfly.behind {
@@ -298,7 +266,7 @@ body {
 
 .sparkle {
   position: absolute;
-  color: rgba(236, 72, 153, 0.55);
+  color: var(--accent-soft);
   font-size: 0.8rem;
   animation: sparkleDrift 4s ease-in-out infinite;
 }
@@ -350,4 +318,70 @@ body {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* ==========================================
+   Espresso × Blackberry Butterflies
+========================================== */
+
+#butterfly-container {
+    position: static;
+    z-index: auto;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.butterfly {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 110px;
+    height: 110px;
+    pointer-events: none;
+}
+
+.butterfly.behind {
+    z-index: 2;
+    opacity: 0.55;
+    filter: blur(0.6px);
+}
+
+.butterfly.front {
+    z-index: 12;
+    opacity: 0.95;
+}
+
+.butterfly img {
+    filter: none;
+}
+
+[data-theme="dark"] .butterfly img {
+    filter: brightness(1.15);
+}
+
+.thank-card {
+    z-index: 10;
+}
+
+.theme-toolbar-fixed {
+    z-index: 20;
+}
+
+body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+    .butterfly {
+        width: 85px;
+        height: 85px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #butterfly-container {
+        display: none;
+    }
 }
