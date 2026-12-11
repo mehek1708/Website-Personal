@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=card-glow-1" />
+  <link rel="stylesheet" href="style.css?v=project-compact-1" />
+  <link rel="stylesheet" href="editorial-layout.css?v=project-compact-1">
 </head>
 <body class="portfolio-home" id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -52,7 +53,7 @@
         <div class="editorial-hero-copy">
           <p class="eyebrow hero-greeting"><span class="visually-hidden">Hello, 👋🏻 I'm</span><span class="hero-greeting-visual" aria-hidden="true">Hello, 👋🏻 I'm</span><span class="hero-typing-cursor" aria-hidden="true"></span></p>
           <h1 id="hero-title"><span class="hero-name-first">Mahek</span> <span class="hero-name-last">Patel</span></h1>
-          <p class="hero-tagline">Technology <span aria-hidden="true">·</span> Strategy <span aria-hidden="true">·</span> People</p>
+          <p class="hero-tagline">Understanding needs. Designing solutions.</p>
           <div class="editorial-hero-actions">
             <a class="hero-button hero-button-primary" href="Mahek_Patel_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (opens in a new tab)</span></a>
             <a href="#contact" class="hero-button hero-button-secondary">Contact</a>
@@ -64,12 +65,12 @@
         <a class="hero-footnote" href="#about"><span>A little about me</span><span aria-hidden="true">↓</span></a>
       </section>
 
-      <section id="about" class="editorial-about" aria-labelledby="about-title">
-        <div class="about-heading">
+      <section id="about" class="editorial-about editorial-section" aria-labelledby="about-title">
+        <div class="about-heading section-heading">
           <p class="eyebrow"><span class="section-index">01</span> THE PERSON BEHIND THE WORK</p>
-          <h2 id="about-title">About<br><em>me.</em></h2>
+          <h2 id="about-title">About<br> <em>me.</em></h2>
         </div>
-        <div class="about-prose">
+        <div class="about-prose section-content">
           <p>I am a technology and business management professional currently pursuing an M.S. in Information Technology Management, with an academic background in Information Technology and Data Science.</p>
           <p>What excites me most is the intersection of technology, business strategy, and people. I enjoy identifying problems, understanding stakeholder needs, exploring possibilities, and transforming ideas into meaningful solutions.</p>
           <p>My journey has taken me through technical product development, project management, system design, business operations, and data analytics. These experiences have shaped the way I approach challenges — with curiosity, creativity, analytical thinking, and a desire to make things better.</p>
@@ -77,10 +78,10 @@
         </div>
       </section>
 
-<section id="experience">
-  <h2 class="section-title"><span class="section-index" aria-hidden="true">02</span> <span class="pink-title">Experience</span></h2>
+<section id="experience" class="editorial-section">
+  <h2 class="section-title section-heading"><span class="section-index" aria-hidden="true">02</span> <span class="pink-title">Experience</span></h2>
 
-  <div class="experience-list">
+  <div class="experience-list section-content">
 
     <article class="exp-item">
       <div class="exp-top">
@@ -238,17 +239,18 @@
   </div>
 </section>
 
-<section id="projects">
-  <h2 class="section-title"><span class="section-index" aria-hidden="true">03</span> <span class="pink-title">Projects</span></h2>
+<section id="projects" class="editorial-section">
+  <h2 class="section-title section-heading"><span class="section-index" aria-hidden="true">03</span> <span class="pink-title">Projects</span></h2>
+  <div class="section-content">
 
   <div class="projects-preview-grid">
-    <a class="project-card-link" href="https://capstone-tracker-sigma.vercel.app/sign-in" target="_blank" rel="noopener noreferrer" aria-label="Open Capstone Tracker (opens in a new tab)">
     <article class="portfolio-project-card">
       <div class="portfolio-project-image">
         <img src="images/capstonq-light.png" alt="Capstone Tracker supervisor overview with semester management and a flower achievement illustration" width="2940" height="1674" loading="lazy" decoding="async">
       </div>
       <div class="portfolio-project-content">
-        <h3><span class="project-link">Capstone Tracker</span></h3>
+        <div class="project-heading-row"><h3><a class="project-link project-live-link" href="https://capstone-tracker-sigma.vercel.app/sign-in" target="_blank" rel="noopener noreferrer">Capstone Tracker<span class="visually-hidden"> live website (opens in a new tab)</span></a></h3>
+          <a class="project-source-link" href="https://github.com/mehek1708/capstone-tracker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> for Capstone Tracker (opens in a new tab)</span></a></div>
         <h4>Field Experience Management</h4>
         <p>A full-stack application built for Northwest University's School of Education, giving students a personal workspace to log field experiences and track progress toward 100 hours. Separate administrator tools support semester management, record reviews, and Excel reporting, while flower milestones make progress tangible.</p>
         <div class="project-chip-row">
@@ -258,17 +260,17 @@
           <span>Supabase</span>
           <span>PostgreSQL</span>
         </div>
+
       </div>
     </article>
-    </a>
 
-    <a class="project-card-link" href="https://github.com/mehek1708/accreditation-hub" target="_blank" rel="noopener noreferrer" aria-label="Open Accreditation Hub (opens in a new tab)">
     <article class="portfolio-project-card">
       <div class="portfolio-project-image">
         <img src="images/ACBSP.png" alt="Accreditation Hub landing page for Northwest University, bringing standards, evidence, and semester reviews together" width="2940" height="1672" loading="lazy" decoding="async">
       </div>
       <div class="portfolio-project-content">
-        <h3><span class="project-link">Accreditation Hub</span></h3>
+        <div class="project-heading-row"><h3>Accreditation Hub</h3>
+          <a class="project-source-link" href="https://github.com/mehek1708/accreditation-hub" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> for Accreditation Hub (opens in a new tab)</span></a></div>
         <h4>Institutional Accreditation Platform</h4>
         <p>A centralized prototype for managing university accreditation cycles, standards, criteria, evidence, and semester reviews. Built with Python, SQLite, and a plain JavaScript interface, it brings shared workflows, progress reporting, and role-based access together in one workspace.</p>
         <div class="project-chip-row">
@@ -278,17 +280,17 @@
           <span>Workflow Automation</span>
           <span>Microsoft Entra</span>
         </div>
+
       </div>
     </article>
-    </a>
 
-    <a class="project-card-link" href="https://veritrixstudio.com/#home" target="_blank" rel="noopener noreferrer" aria-label="Visit Veritrix Studio (opens in a new tab)">
     <article class="portfolio-project-card">
       <div class="portfolio-project-image">
         <img src="images/veritrix.png" alt="Veritrix Studio homepage with its thoughtful technology introduction and constellation background" width="2940" height="1668" loading="lazy" decoding="async">
       </div>
       <div class="portfolio-project-content">
-        <h3><span class="project-link">Veritrix Studio</span></h3>
+        <div class="project-heading-row"><h3><a class="project-link project-live-link" href="https://veritrixstudio.com/#home" target="_blank" rel="noopener noreferrer">Veritrix Studio<span class="visually-hidden"> live website (opens in a new tab)</span></a></h3>
+          <a class="project-source-link" href="https://github.com/VERITRIX-LLP/veritrix-website" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> for Veritrix Studio (opens in a new tab)</span></a></div>
         <h4>Technology Studio Website</h4>
         <p>A website introducing VERITRIX TEK-STUDIO, its approach to thoughtful technology, and its digital services. The experience brings studio information, service offerings, and a guided enquiry flow together in one place, with enquiries prepared for review in the visitor's email app.</p>
         <div class="project-chip-row">
@@ -297,54 +299,21 @@
           <span>Service Discovery</span>
           <span>Enquiry Flow</span>
         </div>
+
       </div>
     </article>
-    </a>
-
-    <a class="project-card-link" href="https://github.com/mehek1708/Card-Carnival" target="_blank" rel="noopener noreferrer" aria-label="Open Card Carnival (opens in a new tab)">
-    <article class="portfolio-project-card">
-      <div class="portfolio-project-image">
-        <img src="card-carnival.jpg" alt="Card Carnival game screenshot">
-      </div>
-
-      <div class="portfolio-project-content">
-        <h3>
-  <span class="project-link">
-    Card Carnival
-  </span>
-</h3>
-
-
-        <h4>Multi-theme Card Game</h4>
-
-        <p>
-          An interactive multi-theme card game designed to combine strategy,
-          creativity, and immersive gameplay into a seamless cross-platform
-          experience. Developed using Flutter and Dart, the project features
-          custom gameplay logic, dynamic themed interfaces, solo and multiplayer
-          modes, and responsive UI design tailored for web and mobile platforms.
-        </p>
-
-        <div class="project-chip-row">
-          <span>Flutter</span>
-          <span>Dart</span>
-          <span>Game Development</span>
-          <span>UI Design</span>
-          <span>Cross-Platform</span>
-        </div>
-      </div>
-    </article>
-    </a>
   </div>
 
   <div class="view-more-projects">
-    <a href="projects.html">View More Projects <span aria-hidden="true">→</span></a>
+    <a href="projects.html">More Projects <span aria-hidden="true">→</span></a>
+  </div>
+
   </div>
 </section>
 
-<section id="skills">
-        <h2 class="section-title"><span class="section-index" aria-hidden="true">04</span> <span class="pink-title">Skills</span></h2>
-        <div class="skills-grid">
+<section id="skills" class="editorial-section">
+        <h2 class="section-title section-heading"><span class="section-index" aria-hidden="true">04</span> <span class="pink-title">Skills</span></h2>
+        <div class="skills-grid section-content">
 
           <div class="skills-card">
             <h3>Professional skills</h3>
@@ -467,9 +436,9 @@
         </div>
       </section>
 
-<section id="education">
-        <h2 class="section-title"><span class="section-index" aria-hidden="true">05</span> <span class="pink-title">Education</span></h2>
-        <div class="experience-list">
+<section id="education" class="editorial-section">
+        <h2 class="section-title section-heading"><span class="section-index" aria-hidden="true">05</span> <span class="pink-title">Education</span></h2>
+        <div class="experience-list section-content">
           <article class="exp-item education-item">
             <div class="edu-header">
               <div class="edu-left">
@@ -520,9 +489,9 @@
         </div>
       </section>
 
-<section id="publications">
-        <h2 class="section-title"><span class="section-index" aria-hidden="true">06</span> <span class="pink-title">Research</span></h2>
-        <div class="simple-grid">
+<section id="publications" class="editorial-section">
+        <h2 class="section-title section-heading"><span class="section-index" aria-hidden="true">06</span> <span class="pink-title">Research</span></h2>
+        <div class="simple-grid section-content">
           <div class="simple-card">
             <div class="simple-card-title">IT Management: A Leadership Perspective</div>
             <p>
@@ -550,11 +519,13 @@
     View Paper
   </a>
 </div>
-      </section>
 
-<section id="certificates">
-        <h2 class="section-title"><span class="section-index" aria-hidden="true">07</span> <span class="pink-title">Certifications</span></h2>
-        <div class="certificates-grid">
+        </div>
+</section>
+
+<section id="certificates" class="editorial-section">
+        <h2 class="section-title section-heading"><span class="section-index" aria-hidden="true">07</span> <span class="pink-title">Certifications</span></h2>
+        <div class="certificates-grid section-content">
           <div class="certificate-feature-card">
             <div class="certificate-info">
 
@@ -584,7 +555,7 @@
 
             <div class="certificate-badge-wrap">
               <img
-                src="google-pm-badge.png"
+                src="Google_PM2.png"
                 alt="Google Project Management Certificate badge"
                 class="certificate-badge"
               />
@@ -624,9 +595,9 @@
         </div>
       </section>
 
-<section id="contact">
-        <h2 class="section-title"><span class="section-index" aria-hidden="true">08</span> <span class="pink-title">Contact me</span></h2>
-        <div class="contact-layout">
+<section id="contact" class="editorial-section">
+        <h2 class="section-title section-heading"><span class="section-index" aria-hidden="true">08</span> <span class="pink-title">Contact me</span></h2>
+        <div class="contact-layout section-content">
           <div class="contact-links">
             <div class="contact-pill">
               <div class="contact-label">Email</div>

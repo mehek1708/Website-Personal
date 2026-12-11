@@ -1,0 +1,125 @@
+/* Shared homepage section composition, based on the approved Experience layout.
+   Hero and the separate project collection retain their existing styles. */
+.portfolio-home main > section.editorial-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 4rem);
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: 1100px;
+  margin: 0 auto var(--space-section);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.portfolio-home main > #about.editorial-section { margin-top: var(--space-section); }
+.editorial-section > .section-heading {
+  position: sticky;
+  top: calc(var(--site-header-height, 82px) + 2rem);
+  align-self: start;
+  margin: 0;
+  padding-top: 1.5rem;
+}
+.portfolio-home .editorial-section > h2.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  line-height: 1.2;
+}
+.editorial-section .about-heading h2 {
+  margin: 0.65rem 0 0;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.editorial-section .about-heading h2 br { display: none; }
+.editorial-section .about-heading h2 em { margin-left: 0.18em; }
+.editorial-section .about-heading .eyebrow { flex-wrap: wrap; gap: 0.65rem; }
+.editorial-section .about-heading .section-index { flex-basis: 100%; }
+.editorial-section > .section-content { min-width: 0; width: 100%; }
+.editorial-section :is(.experience-list, .projects-preview-grid, .skills-grid,
+  .simple-grid, .certificates-grid, .contact-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  min-width: 0;
+}
+.editorial-section :is(.exp-item, .skills-card, .simple-card,
+  .certificate-feature-card, .contact-form) {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--radius-lg);
+}
+.editorial-section .exp-bullets li + li { margin-top: 0.45rem; }
+.editorial-section .about-prose { max-width: none; padding: 0; }
+
+/* Full screenshots sit flush at the top; information follows below. */
+.editorial-section .portfolio-project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+.editorial-section .portfolio-project-image {
+  display: block;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.editorial-section .portfolio-project-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.editorial-section .portfolio-project-content { min-width: 0; padding: 1rem 1.5rem 1.5rem; }
+.editorial-section .view-more-projects { margin-top: 1.5rem; }
+
+/* Skills are fully visible, with no nested scrolling or hidden tags. */
+.portfolio-home .editorial-section .skills-card {
+  height: auto;
+  max-height: none;
+  min-width: 0;
+  overflow: visible;
+}
+.editorial-section .skills-card::after { display: none; content: none; }
+.editorial-section .skills-card .skills-tags.scroll-box {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+  scrollbar-gutter: auto;
+}
+.editorial-section .skill-category { padding-inline: 0; }
+.editorial-section .category-tags { gap: 0.5rem; }
+.editorial-section .skills-tag { max-width: 100%; overflow-wrap: anywhere; }
+.editorial-section .edu-right { white-space: normal; }
+.editorial-section .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.editorial-section .contact-pill { min-width: 0; padding: 1.25rem; }
+.editorial-section .contact-value a { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .portfolio-home main > section.editorial-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .editorial-section > .section-heading { position: static; padding-top: 0; }
+  .portfolio-home .editorial-section > h2.section-heading {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+  .editorial-section .about-heading .section-index { flex-basis: auto; }
+}
+@media (max-width: 700px) {
+  .editorial-section .portfolio-project-content { padding: 1rem 1.25rem 1.25rem; }
+  .editorial-section .contact-links { grid-template-columns: minmax(0, 1fr); }
+  .editorial-section .certificate-feature-card { grid-template-columns: minmax(0, 1fr); }
+}
